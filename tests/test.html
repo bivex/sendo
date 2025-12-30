@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест - Telegram Text Sender</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .selectable-text {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 3px;
+            margin: 10px 0;
+            cursor: text;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Тестовая страница - Telegram Text Sender</h1>
+
+    <div class="test-section">
+        <h3>Инструкция по тестированию</h3>
+        <ol>
+            <li>Запустите сервер: <code>npm start</code></li>
+            <li>Настройте переменные окружения в файле <code>.env</code></li>
+            <li>Выделите текст в блоках ниже</li>
+            <li>Нажмите кнопку "Отправить в Telegram"</li>
+            <li>Проверьте получение сообщения в Telegram</li>
+        </ol>
+    </div>
+
+    <div class="test-section">
+        <h3>Тест 1: Простой текст</h3>
+        <div class="selectable-text">
+            Это простой текст для тестирования выделения. Выделите любую часть этого текста
+            и нажмите кнопку отправки. Сообщение должно прийти в ваш Telegram бот.
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Тест 2: Длинный текст с форматированием</h3>
+        <div class="selectable-text">
+            <p>Это более сложный тест с длинным текстом.</p>
+            <p>Здесь есть несколько абзацев, которые можно выделить отдельно или все вместе.</p>
+            <p>Тестируем работу с многострочным контентом и различными HTML элементами.</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Тест 3: Технический текст</h3>
+        <div class="selectable-text">
+            <code>function sendToTelegram(data) {</code><br>
+            <code>    // Отправка данных в Telegram</code><br>
+            <code>    return fetch('/api/send-message', {</code><br>
+            <code>        method: 'POST',</code><br>
+            <code>        headers: { 'Content-Type': 'application/json' },</code><br>
+            <code>        body: JSON.stringify(data)</code><br>
+            <code>    });</code><br>
+            <code>}</code>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h3>Статус сервера</h3>
+        <button onclick="checkServerStatus()">Проверить статус сервера</button>
+        <div id="serverStatus" class="status info">Нажмите кнопку для проверки</div>
+    </div>
+
+    <script>
+        async function checkServerStatus() {
+            const statusDiv = document.getElementById('serverStatus');
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+
+                if (data.status === 'ok') {
+                    statusDiv.className = 'status success';
+                    statusDiv.textContent = `✅ Сервер работает. Конфигурация: ${data.config_valid ? 'валидна' : 'невалидна'}`;
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ Сервер вернул ошибку';
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ Ошибка подключения: ${error.message}`;
+            }
+        }
+
+        // Автоматическая проверка статуса при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(checkServerStatus, 1000);
+        });
+    </script>
+
+    <!-- Подключаем основной скрипт -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="../src/app.js"></script>
+</body>
+</html>

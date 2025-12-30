@@ -1,0 +1,13 @@
+{
+  "watch": ["src/server.js", "src/**/*.js", ".env"],
+  "ext": "js,json",
+  "ignore": ["node_modules", "logs", "*.log"],
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "restartable": "rs",
+  "verbose": true,
+  "execMap": {
+    "js": "node --inspect"
+  }
+}

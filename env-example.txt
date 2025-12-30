@@ -1,0 +1,44 @@
+# ==========================================
+# Конфигурация Telegram Text Sender Backend
+# ==========================================
+
+# ОБЯЗАТЕЛЬНЫЕ НАСТРОЙКИ
+
+# Токен Telegram бота
+# Получите у @BotFather: https://t.me/botfather
+BOT_TOKEN=your_bot_token_here
+
+# Chat ID для отправки сообщений
+# Получить: отправьте сообщение боту и проверьте
+# https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates
+CHAT_ID=your_chat_id_here
+
+# ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ
+
+# Порт сервера (по умолчанию 3001)
+PORT=3001
+
+# Окружение выполнения
+NODE_ENV=development
+
+# Максимальное количество повторных попыток отправки
+MAX_RETRIES=3
+
+# Таймаут запросов в миллисекундах
+REQUEST_TIMEOUT=30000
+
+# Разрешенные origins для CORS (через запятую)
+# ALLOWED_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+
+# ==========================================
+# ИНСТРУКЦИЯ ПО НАСТРОЙКЕ
+# ==========================================
+#
+# 1. Создайте бота у @BotFather в Telegram
+# 2. Скопируйте токен бота в BOT_TOKEN
+# 3. Отправьте сообщение боту
+# 4. Получите chat_id из: https://api.telegram.org/bot<TOKEN>/getUpdates
+# 5. Скопируйте chat_id в CHAT_ID
+# 6. Переименуйте этот файл в .env
+# 7. Запустите: npm run dev
+# ==========================================

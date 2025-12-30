@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отправка текста в Telegram</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Демонстрация отправки выделенного текста в Telegram</h1>
+            <p>Выделите любой текст на этой странице и нажмите кнопку "Отправить в Telegram"</p>
+        </header>
+
+        <main>
+            <section class="content">
+                <h2>Пример текста для выделения</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                </p>
+
+                <p>
+                    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+                </p>
+
+                <h3>Технические особенности</h3>
+                <ul>
+                    <li>Использование <code>window.getSelection()</code> для получения выделенного текста</li>
+                    <li>Отправка сообщений через Telegram Bot API</li>
+                    <li>Опциональная отправка скриншотов с <code>html2canvas</code></li>
+                    <li>Современный JavaScript (ES6+) без фреймворков</li>
+                </ul>
+
+                <p>
+                    Этот текст можно выделить и отправить в Telegram-бот.
+                    Попробуйте выделить этот абзац или любую другую часть текста на странице.
+                </p>
+            </section>
+
+            <section class="settings">
+                <h3>Настройки</h3>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="includeScreenshot" checked>
+                        Включить скриншот страницы
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="includeUrl" checked>
+                        Включить URL страницы
+                    </label>
+                </div>
+                <div class="status" id="status"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating send button -->
+    <button id="sendButton" class="send-button hidden">
+        📤 Telegram
+    </button>
+
+    <!-- Help popover - всегда закреплен снизу -->
+    <div id="helpPopover" class="help-popover">
+        <div class="help-content">
+            <div class="help-header">
+                <span class="help-icon">💡</span>
+                <span class="help-title">Проблемы с выделением текста?</span>
+            </div>
+            <div class="help-body">
+                <p><strong>Способы выделения текста:</strong></p>
+                <div class="help-shortcuts">
+                    <div class="shortcut-item">
+                        <kbd>Ctrl+A</kbd> <span>Выделить весь текст</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Shift+←/→</kbd> <span>Выделить по символам</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Shift+↑/↓</kbd> <span>Выделить по строкам</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl+Shift+←/→</kbd> <span>Выделить по словам</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Двойной клик</kbd> <span>Выделить слово</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Тройной клик</kbd> <span>Выделить абзац</span>
+                    </div>
+                </div>
+                <div class="help-tip">
+                    <small>После выделения появится кнопка <strong>📤 Telegram</strong> для отправки текста</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

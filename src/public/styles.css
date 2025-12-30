@@ -1,0 +1,372 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    color: #333;
+    background-color: #fff;
+    padding: 16px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+}
+
+header {
+    background: #000;
+    color: #fff;
+    padding: 24px;
+    text-align: center;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+main {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 32px;
+}
+
+.content {
+    flex: 1;
+}
+
+.content h2 {
+    color: #000;
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.content h3 {
+    color: #000;
+    margin: 24px 0 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.content p {
+    margin-bottom: 16px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.content ul {
+    margin-bottom: 16px;
+    padding-left: 20px;
+}
+
+.content li {
+    margin-bottom: 6px;
+}
+
+.content code {
+    background: #f5f5f5;
+    padding: 2px 4px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* Settings panel */
+.settings {
+    background: #fafafa;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+}
+
+.settings h3 {
+    margin-bottom: 16px;
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.setting-item {
+    margin-bottom: 12px;
+}
+
+.setting-item label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.setting-item input[type="checkbox"] {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Status messages */
+.status {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.status.success {
+    background: #f0f9f0;
+    color: #1a5f1a;
+    border-color: #c7e9c7;
+}
+
+.status.error {
+    background: #fdf0f0;
+    color: #b91c1c;
+    border-color: #f5c7c7;
+}
+
+.status.loading {
+    background: #fefce8;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+/* Floating send button */
+.send-button {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: #000;
+    color: #fff;
+    border: 1px solid #e5e5e5;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: auto;
+    min-width: 100px;
+    max-width: 140px;
+    height: 36px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.send-button:hover {
+    background: #333;
+}
+
+.send-button.hidden {
+    display: none;
+}
+
+.send-button.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.send-button.loading::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Selection highlight */
+::selection {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        padding: 20px 16px;
+    }
+
+    header h1 {
+        font-size: 1.25rem;
+    }
+
+    main {
+        padding: 20px 16px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .send-button {
+        bottom: 12px;
+        right: 12px;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        max-width: 120px;
+        min-width: 80px;
+        height: 32px;
+    }
+
+    .help-popover {
+        left: 8px;
+        right: 8px;
+        max-width: none;
+        bottom: 8px;
+    }
+
+    .help-content {
+        max-width: none;
+    }
+
+    .help-shortcuts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .shortcut-item {
+        margin-bottom: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .shortcut-item kbd {
+        align-self: flex-start;
+    }
+}
+
+/* Help popover */
+.help-popover {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 999;
+    max-width: 320px;
+    font-size: 0.85rem;
+}
+
+.help-content {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    overflow: hidden;
+}
+
+.help-header {
+    background: #000;
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.help-icon {
+    font-size: 1.1rem;
+}
+
+.help-title {
+    flex: 1;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.help-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.help-body {
+    padding: 16px;
+    line-height: 1.5;
+}
+
+.help-shortcuts {
+    margin: 12px 0;
+}
+
+.shortcut-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+}
+
+.shortcut-item:last-child {
+    margin-bottom: 0;
+}
+
+.shortcut-item kbd {
+    background: #f5f5f5;
+    border: 1px solid #e5e5e5;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #333;
+}
+
+.shortcut-item span {
+    color: #666;
+    flex: 1;
+}
+
+.help-tip {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #f9f9f9;
+    border-left: 2px solid #000;
+    font-size: 0.75rem;
+}
+
+.help-tip small {
+    color: #333;
+}
+
+/* Popover всегда виден - логика сворачивания убрана */
+
+/* Utility classes */
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}

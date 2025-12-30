@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диагностика API</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test { margin: 10px 0; padding: 10px; border: 1px solid #ccc; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        button { padding: 10px 20px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Диагностика API Telegram Text Sender</h1>
+
+    <div class="test">
+        <h3>Тест 1: Диагностика API</h3>
+        <button onclick="testDiag()">Запустить тест</button>
+        <div id="diagResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Тест 2: Health Check</h3>
+        <button onclick="testHealth()">Запустить тест</button>
+        <div id="healthResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Тест 3: CORS Headers</h3>
+        <button onclick="testCORS()">Запустить тест</button>
+        <div id="corsResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Тест 4: Отправка тестового сообщения</h3>
+        <button onclick="testSendMessage()">Отправить тестовое сообщение</button>
+        <div id="sendResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Тест 5: Информация о боте</h3>
+        <button onclick="testBotInfo()">Получить информацию о боте</button>
+        <div id="botResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>⚠️ Решение проблем с Telegram</h3>
+        <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-top: 10px;">
+            <h4>Если сообщения не приходят:</h4>
+            <ol>
+                <li><strong>Проверьте Chat ID:</strong> Убедитесь, что CHAT_ID в .env правильный</li>
+                <li><strong>Начните чат с ботом:</strong> Напишите что-нибудь боту в Telegram</li>
+                <li><strong>Проверьте токен:</strong> Убедитесь, что BOT_TOKEN действительный</li>
+                <li><strong>Используйте тесты выше</strong> для диагностики</li>
+            </ol>
+            <p><strong>Получить Chat ID:</strong> https://api.telegram.org/bot&lt;ВАШ_BOT_TOKEN&gt;/getUpdates</p>
+        </div>
+    </div>
+
+    <script>
+        async function runTest(endpoint, resultDiv, options = {}) {
+            resultDiv.innerHTML = '⏳ Тестируем...';
+            resultDiv.className = '';
+
+            try {
+                const timestamp = Date.now();
+                const defaultOptions = {
+                    method: 'GET',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                };
+
+                const fetchOptions = { ...defaultOptions, ...options };
+
+                // Add timestamp to URL for GET requests
+                let url = endpoint;
+                if (fetchOptions.method === 'GET') {
+                    url += `?t=${timestamp}`;
+                }
+
+                const response = await fetch(url, fetchOptions);
+                const data = await response.json();
+
+                resultDiv.innerHTML = `
+                    <strong>✅ Успешно</strong><br>
+                    Status: ${response.status}<br>
+                    Response: <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+                resultDiv.className = 'success';
+
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <strong>❌ Ошибка</strong><br>
+                    ${error.message}
+                `;
+                resultDiv.className = 'error';
+                console.error('Test error:', error);
+            }
+        }
+
+        function testDiag() {
+            runTest('/api/diag', document.getElementById('diagResult'));
+        }
+
+        function testHealth() {
+            runTest('/api/health', document.getElementById('healthResult'));
+        }
+
+        async function testCORS() {
+            const resultDiv = document.getElementById('corsResult');
+            resultDiv.innerHTML = '⏳ Проверяем CORS...';
+
+            try {
+                const response = await fetch('/api/diag');
+                const corsHeaders = {
+                    'Access-Control-Allow-Origin': response.headers.get('Access-Control-Allow-Origin'),
+                    'Access-Control-Allow-Methods': response.headers.get('Access-Control-Allow-Methods'),
+                    'Access-Control-Allow-Headers': response.headers.get('Access-Control-Allow-Headers'),
+                    'Cache-Control': response.headers.get('Cache-Control')
+                };
+
+                resultDiv.innerHTML = `
+                    <strong>✅ CORS настроен</strong><br>
+                    <pre>${JSON.stringify(corsHeaders, null, 2)}</pre>
+                `;
+                resultDiv.className = 'success';
+
+            } catch (error) {
+                resultDiv.innerHTML = `<strong>❌ Ошибка CORS</strong><br>${error.message}`;
+                resultDiv.className = 'error';
+            }
+        }
+
+        function testSendMessage() {
+            runTest('/api/send-message', 'sendResult', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    text: '🧪 Тестовое сообщение от диагностики',
+                    timestamp: new Date().toLocaleString('ru-RU')
+                })
+            });
+        }
+
+        function testBotInfo() {
+            runTest('/api/bot-info', 'botResult');
+        }
+
+        // Автоматический запуск основных тестов при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testDiag();
+                setTimeout(testHealth, 500);
+                setTimeout(testCORS, 1000);
+                setTimeout(testBotInfo, 1500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
